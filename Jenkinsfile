@@ -9,12 +9,18 @@ pipeline {
                checkout scm
          }
         }
+         stage("Restore"){
+              steps {    
+                  bat "dotnet restore"
+            }
+        }
         stage("Build") {
-            steps {
-                bat "dotnet restore"
+            steps {    
                  bat "dotnet build --configuration Release"
             }
         }
+       
+       
         stage("Test") {
             steps {
                 bat "dotnet test --no-restore --configuration Release"
@@ -35,5 +41,6 @@ pipeline {
             echo "Build, TEst and Publish stages completed successfully."
         }
     }
+
 
 }
